@@ -1,4 +1,4 @@
-import {existsSync} from 'node:fs';
+import {existsSync, readFileSync} from 'node:fs';
 
 import {transform} from '@swc/core';
 import {globSync} from 'glob';
@@ -11,6 +11,7 @@ const DST = 'build/resources/main';
 const DST_ASSETS = `${DST}/assets`;
 
 const dev = process.env.NODE_ENV === 'development';
+const graal = /^scriptEngine\s*=\s*GraalJS\s*$/m.test(readFileSync('gradle.properties', 'utf8'));
 const logLevel: 'silent' | 'info' = ['QUIET', 'WARN'].includes(process.env.LOG_LEVEL_FROM_GRADLE || '') ? 'silent' : 'info';
 
 // Enonic XP loads each controller/service/task by its resource path, so every
@@ -73,14 +74,14 @@ export default defineConfig([
     entry: serverEntry,
     outDir: DST,
     format: 'cjs' as const,
-    target: 'es2015', // Rolldown/oxc floor; nashornEs5 plugin re-lowers to es5 for Nashorn
+    target: graal ? 'es2023' : 'es2015', // es2015 is the Rolldown/oxc floor; nashornEs5 re-lowers to es5 for Nashorn
     platform: 'neutral' as const,
     clean: false, // outDir also holds Gradle-copied resources + the assets/ subfolder
     dts: false, // d.ts files are useless at runtime
     minify: false, // minifying server files makes debugging harder
     sourcemap: false,
     logLevel,
-    plugins: [nashornEs5],
+    plugins: graal ? [] : [nashornEs5],
     tsconfig: `${SRC}/tsconfig.json`,
     inputOptions: {
       external: isRuntimeModule,
