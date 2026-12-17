@@ -74,7 +74,7 @@ export default defineConfig([
     entry: serverEntry,
     outDir: DST,
     format: 'cjs' as const,
-    target: graal ? 'es2023' : 'es2015', // es2015 is the Rolldown/oxc floor; nashornEs5 re-lowers to es5 for Nashorn
+    target: graal ? 'es2025' : 'es2015', // es2025 is what GraalJS in XP 8.1 fully supports; es2015 is the Rolldown/oxc floor, re-lowered to es5 for Nashorn
     platform: 'neutral' as const,
     clean: false, // outDir also holds Gradle-copied resources + the assets/ subfolder
     dts: false, // d.ts files are useless at runtime
