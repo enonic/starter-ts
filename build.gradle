@@ -3,6 +3,12 @@ plugins {
   id 'com.github.node-gradle.node' version '7.1.0'
 }
 
+app {
+  if (project.hasProperty('scriptEngine')) {
+    scriptEngine = project.property('scriptEngine')
+  }
+}
+
 dependencies {
 
   // ─────────────────────────────────────────────────────────────────────────
