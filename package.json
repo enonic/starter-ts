@@ -27,7 +27,7 @@
     "@enonic-types/lib-value": "^8.1.4",
     "@enonic-types/lib-vhost": "^8.1.4",
     "@enonic-types/lib-websocket": "^8.1.4",
-    "@swc/core": "^1.16.30",
+    "@swc/core": "^1.16.32",
     "@swc/jest": "^0.2.39",
     "@types/node": "^26.6.12",
     "concurrently": "^10.0.7",
